@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Country Capitals</title>
+  <script>
+    function showCapital() {
+      let country = document.getElementById("countryList").value;
+      let capitalText = "";
+
+      switch (country) {
+        case "India": capitalText = "New Delhi"; break;
+        case "USA": capitalText = "Washington, D.C."; break;
+        case "France": capitalText = "Paris"; break;
+        case "Japan": capitalText = "Tokyo"; break;
+        case "Brazil": capitalText = "Brasília"; break;
+        default: capitalText = "";
+      }
+
+      document.getElementById("capital").textContent = capitalText;
+    }
+  </script>
+</head>
+<body>
+  <h2>Select a Country</h2>
+  <label for="countryList">Country:</label>
+  <select id="countryList" onchange="showCapital()">
+    <option value="">--Select--</option>
+    <option value="India">India</option>
+    <option value="USA">USA</option>
+    <option value="France">France</option>
+    <option value="Japan">Japan</option>
+    <option value="Brazil">Brazil</option>
+  </select>
+
+  <span id="capital"></span>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator GUI</title>
+  <style>
+    body { 
+    font-family: Arial;
+     text-align: center; 
+     margin-top: 30px; 
+     }
+    .box { 
+    display: inline-block; 
+    padding: 20px; 
+    border: 1px solid black; 
+    }
+    select, input { 
+    margin: 5px; 
+    padding: 5px; 
+    }
+    button { 
+    margin: 2px; 
+    padding: 5px 10px; 
+    }
+    #result { 
+    font-weight: bold; 
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="calcBox">
+    <label>Color Scheme</label>
+    <select id="scheme" onchange="changeScheme()">
+      <option>Black on White</option>
+      <option>Blue on Yellow</option>
+    </select>
+    <br><br>
+
+    <input type="number" id="num1" value="0">
+    <button onclick="step('num1',10)">^</button>
+    <button onclick="step('num1',-10)">v</button>
+
+    <select id="op" onchange="calculate()">
+      <option>+</option>
+      <option>-</option>
+      <option>*</option>
+      <option>/</option>
+    </select>
+
+    <input type="number" id="num2" value="0">
+    <button onclick="step('num2',10)">^</button>
+    <button onclick="step('num2',-10)">v</button>
+    <br><br>
+
+    <label>Result</label>
+    <input id="result" readonly value="0">
+  </div>
+
+  <script>
+    function step(id, val) {
+      let box = document.getElementById(id);
+      box.value = parseInt(box.value) + val;
+      calculate();
+    }
+
+    function calculate() {
+      let a = parseFloat(document.getElementById("num1").value);
+      let b = parseFloat(document.getElementById("num2").value);
+      let op = document.getElementById("op").value;
+      let res = 0;
+      if (op === "+") res = a + b;
+      else if (op === "-") res = a - b;
+      else if (op === "*") res = a * b;
+      else if (op === "/") res = b !== 0 ? a / b : "Err";
+      document.getElementById("result").value = res;
+    }
+
+    function changeScheme() {
+      let box = document.getElementById("calcBox");
+      let scheme = document.getElementById("scheme").value;
+      if (scheme === "Black on White") {
+        box.style.background = "white";
+        box.style.color = "black";
+      } else {
+        box.style.background = "yellow";
+        box.style.color = "blue";
+      }
+    }
+  </script>
+</body>
+</html>
